@@ -1,0 +1,92 @@
+  <!--KYRA MITCHELL RECIPE BOOK P4 -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Recipe Book</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Title -->
+        <header>
+            <h1>MY RECIPE BOOK</h1>
+        </header>
+
+        <main>
+
+            <!-- Search bar and buttons -->
+            <div class="search-controls">
+
+                <input type="text" id="searchInput"
+                    placeholder="Search by ingredient or recipe name..."
+                    oninput="searchRecipes()">
+
+                <button id="clearButton" onclick="clearSearch()">
+                    Clear
+                </button>
+
+                <select id="sortSelection" onchange="displayRecipes()">
+                    <option value="az">Sort: A-Z</option>
+                    <option value="za">Sort: Z-A</option>
+                </select>
+
+            </div>
+
+            <!-- Category tabs -->
+            <div class="tabs">
+
+                <button class="tab active"
+                    onclick="selectCategory('All Recipes', this)">
+                    All Recipes
+                </button>
+
+                <button class="tab"
+                    onclick="selectCategory('Appetizers', this)">
+                    Appetizers
+                </button>
+
+                <button class="tab"
+                    onclick="selectCategory('Entrees', this)">
+                    Entrees
+                </button>
+
+                <button class="tab"
+                    onclick="selectCategory('Desserts', this)">
+                    Desserts
+                </button>
+
+            </div>
+
+            <!-- Recipe list and details -->
+            <div class="recipe-container">
+
+                <!-- Recipe names go here -->
+                <div id="recipeList"></div>
+
+                <!-- Info for the recipe that is clicked -->
+                <div id="recipeDetails">
+
+                    <h2 id="recipeTitle">Select a Recipe</h2>
+
+                    <h3>Ingredients</h3>
+                    <ul id="ingredientsList"></ul>
+                    <h3>Instructions</h3>
+                    <p id="instructions"></p>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
